@@ -1,0 +1,48 @@
+# AI Video Creation
+
+Turn product photos into short videos, one approved shot at a time.
+
+## The parts
+
+| Part | Where | Job |
+|---|---|---|
+| AI models | Called by the agent | Write text, make images, make video |
+| Agent | The AI chat in your editor | Does the work, following `AGENTS.md` |
+| Skills | `skills/` | Recipes: plan, generate, review |
+| Harness | `AGENTS.md` and `harness/` | Rules, limits, checks, approvals |
+
+## Structure
+
+```text
+ai-video-creation/
+├── AGENTS.md              rules the agent follows
+├── skills/                one recipe per step
+├── harness/
+│   ├── config.json        video size, retry limit
+│   ├── video.py           enforces limits, checks clips, joins the video
+│   ├── qa-checklist.md    what a good clip looks like
+│   └── templates/         copied into each new order
+└── projects/
+    └── <order>/
+        ├── source/        your original photos
+        ├── images/        clean product images
+        ├── brief.md       what you want
+        ├── product-bible.md   what must never change
+        ├── shots.json     the shot plan and its progress
+        ├── clips/         generated clips
+        ├── review.md      review notes
+        └── final/         finished video
+```
+
+## Make a video
+
+1. Open this folder in your editor.
+2. Create an order: `python3 harness/video.py new my-order`
+3. Put your photos in `projects/my-order/source/`.
+4. Tell the agent: "Plan a 15 second vertical video for my-order."
+5. Approve the plan, then approve each clip.
+6. The agent joins the approved clips into `final/final.mp4`.
+
+The final video is silent unless you add music with `--music`.
+
+Requires Python 3 and FFmpeg.

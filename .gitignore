@@ -1,0 +1,19 @@
+# Secrets: never commit API keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# System and editor
+.DS_Store
+.idea/
+.vscode/
