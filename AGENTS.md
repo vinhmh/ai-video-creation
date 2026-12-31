@@ -13,6 +13,8 @@ Do the steps in order. Read the skill file before starting its step.
 | 3. Review | `skills/review-shot.md` | notes in `review.md` |
 | 4. Assemble | none, run the command below | `final/final.mp4` |
 
+Read `skills/shot-look.md` during plan, generate, and review. Every shot prompt must name camera, gaze, and light.
+
 ## Commands
 
 ```bash

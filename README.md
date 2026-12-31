@@ -8,7 +8,7 @@ Turn product photos into short videos, one approved shot at a time.
 |---|---|---|
 | AI models | Called by the agent | Write text, make images, make video |
 | Agent | The AI chat in your editor | Does the work, following `AGENTS.md` |
-| Skills | `skills/` | Recipes: plan, generate, review |
+| Skills | `skills/` | Recipes: plan, generate, review, shot look |
 | Harness | `AGENTS.md` and `harness/` | Rules, limits, checks, approvals |
 
 ## Structure

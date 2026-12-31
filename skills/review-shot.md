@@ -10,7 +10,7 @@ mkdir -p /tmp/frames
 ffmpeg -v error -y -i <clip> -vf fps=2 /tmp/frames/<order>-<shot>-%02d.png
 ```
 
-3. Compare the frames with the product images, using `harness/qa-checklist.md`.
+3. Compare the frames with the product images, using `harness/qa-checklist.md` and `skills/shot-look.md`.
 4. Add a line to `review.md`: shot, take, pass or fail, and the exact problem.
 5. On a fail, go back to `skills/generate-shot.md`.
 6. On a pass, show the user the clip and mention any small flaws. After they approve, run `approve`.
