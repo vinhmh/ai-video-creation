@@ -1,0 +1,21 @@
+---
+description: Record every repo change in CHANGELOG.md without being asked
+alwaysApply: true
+---
+
+# Changelog
+
+After any change to code, skills, rules, docs, tests, or harness files, update `CHANGELOG.md` in the same task. Do not wait to be asked.
+
+1. Add or extend today's date heading (`YYYY-MM-DD`).
+2. Put each change under `Added`, `Changed`, `Fixed`, or `Removed`.
+3. Write what changed and why, in one line a later reader can trace.
+4. Skip changelog updates only for video work inside `projects/`.
+
+```markdown
+## 2027-01-01
+
+### Added
+
+- Harness CLI tests for approvals, take limits, clip checks, and assemble.
+```

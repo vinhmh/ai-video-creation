@@ -25,7 +25,10 @@ python3 harness/video.py start <order> <shot>
 python3 harness/video.py check <order> <shot>
 python3 harness/video.py approve <order> <shot>
 python3 harness/video.py assemble <order> [--music <file>]
+python3 -m unittest discover -s tests -v
 ```
+
+After changing the harness, run the test command above. Record repo changes in `CHANGELOG.md`.
 
 ## Hard rules
 

@@ -1,0 +1,23 @@
+---
+description: Keep harness CLI tests current and run them after harness changes
+alwaysApply: true
+---
+
+# Harness tests
+
+The harness is enforced by `harness/video.py`. Tests live in `tests/` and must stay in sync with that CLI.
+
+After changing `harness/video.py`, `harness/config.json`, or `harness/templates/`:
+
+1. Add or update tests for the new or changed behavior.
+2. Run the suite from the repo root:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+3. Do not finish the task if the suite fails.
+4. Keep tests in a temp copy of `harness/`. Never create or edit real orders under `projects/` from a test.
+5. Do not call a video or image API from these tests. Use ffmpeg fixture clips for size, fps, and duration checks.
+
+Skip this rule only for video work inside `projects/`.

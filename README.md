@@ -16,7 +16,9 @@ Turn product photos into short videos, one approved shot at a time.
 ```text
 ai-video-creation/
 ├── AGENTS.md              rules the agent follows
+├── CHANGELOG.md           notable repo changes
 ├── skills/                one recipe per step
+├── tests/                 harness CLI tests
 ├── harness/
 │   ├── config.json        video size, retry limit
 │   ├── video.py           enforces limits, checks clips, joins the video
@@ -44,5 +46,13 @@ ai-video-creation/
 6. The agent joins the approved clips into `final/final.mp4`.
 
 The final video is silent unless you add music with `--music`.
+
+## Test the harness
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+These tests copy `harness/` into a temp folder and use ffmpeg fixture clips. They do not call a video model and they do not touch real orders.
 
 Requires Python 3 and FFmpeg.
