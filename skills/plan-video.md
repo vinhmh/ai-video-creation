@@ -28,3 +28,4 @@ Goal: a shot plan the user can approve before any video is generated.
 - Start with the strongest image and end on the product.
 
 7. Show the user the plan as a table. After they approve, run `approve-plan`.
+8. Run `python3 harness/video.py loop <order>` and follow `skills/run-loop.md`.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Video harness: enforces approvals and take limits, checks clips, joins the final video."""
+"""Video runtime: enforces approvals and take limits, checks clips, joins the final video."""
 
 import argparse
 import json
@@ -229,16 +229,30 @@ def main():
         ("check", cmd_check, True),
         ("approve", cmd_approve, True),
         ("assemble", cmd_assemble, False),
+        ("inspect", cmd_inspect, False),
+        ("loop", cmd_loop, False),
     ):
         command = commands.add_parser(name)
         command.add_argument("order")
         if needs_shot:
             command.add_argument("shot")
-        if name == "assemble":
+        if name in ("assemble", "loop"):
             command.add_argument("--music")
         command.set_defaults(function=function)
     args = parser.parse_args()
     args.function(args)
+
+
+def cmd_inspect(args):
+    import loop
+
+    loop.cmd_inspect(args)
+
+
+def cmd_loop(args):
+    import loop
+
+    loop.cmd_loop(args)
 
 
 if __name__ == "__main__":

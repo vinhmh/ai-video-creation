@@ -8,8 +8,8 @@ Turn product photos into short videos, one approved shot at a time.
 |---|---|---|
 | AI models | Called by the agent | Write text, make images, make video |
 | Agent | The AI chat in your editor | Does the work, following `AGENTS.md` |
-| Skills | `skills/` | Recipes: plan, generate, review, shot look |
-| Harness | `AGENTS.md` and `harness/` | Rules, limits, checks, approvals |
+| Skills | `skills/` | Recipes: plan, generate, review, shot look, loop |
+| Harness | `AGENTS.md` and `harness/` | Loop, rules, limits, checks, approvals |
 
 ## Structure
 
@@ -20,7 +20,8 @@ ai-video-creation/
 ├── skills/                one recipe per step
 ├── tests/                 harness CLI tests
 ├── harness/
-│   ├── config.json        video size, retry limit
+│   ├── config.json        video size, retry limit, loop step cap
+│   ├── loop.py            inspects the order and runs ready runtime tools
 │   ├── video.py           enforces limits, checks clips, joins the video
 │   ├── qa-checklist.md    what a good clip looks like
 │   └── templates/         copied into each new order
@@ -42,8 +43,9 @@ ai-video-creation/
 2. Create an order: `python3 harness/video.py new my-order`
 3. Put your photos in `projects/my-order/source/`.
 4. Tell the agent: "Plan a 15 second vertical video for my-order."
-5. Approve the plan, then approve each clip.
-6. The agent joins the approved clips into `final/final.mp4`.
+5. The agent runs `python3 harness/video.py loop my-order` and follows the gate it stops on.
+6. Approve the plan, then approve each clip.
+7. The loop joins the approved clips into `final/final.mp4`.
 
 The final video is silent unless you add music with `--music`.
 

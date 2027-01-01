@@ -4,5 +4,6 @@
   "height": 1280,
   "fps": 24,
   "duration_tolerance_s": 0.5,
-  "max_takes_per_shot": 3
+  "max_takes_per_shot": 3,
+  "max_loop_steps": 16
 }
